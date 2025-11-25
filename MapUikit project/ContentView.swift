@@ -38,8 +38,10 @@ struct ContentView: View {
         latitude: 40.689202,
         longitude: -74.044543)
     
+    @State var camera: MapCameraPosition = .automatic
+    
     var body: some View {
-        Map() {
+        Map(position: $camera) {
             
             Marker("Itec", systemImage: "pin" ,coordinate: itec)
                 .tint(.red)
@@ -62,9 +64,78 @@ struct ContentView: View {
             Marker("Statue of Liberty", systemImage: "statue" ,coordinate: statue)
                 .tint(.gray)
         }
+        .safeAreaInset(edge: .bottom) {
+            HStack {
+                Spacer()
+                Button {
+                    // Center on ToA
+                    camera = .region(
+                        MKCoordinateRegion(center: tower,
+                            latitudinalMeters: 200,
+                            longitudinalMeters: 200))
+                } label: {
+                    Text("ToA")
+                }
+                Button {
+                    // Center on statue of liberty
+                    camera = .region(
+                        MKCoordinateRegion(center: statue,
+                            latitudinalMeters: 200,
+                            longitudinalMeters: 200))
+                } label: {
+                    Text("Statue of Liberty")
+                }
+                Button {
+                    // Center on spacex
+                    camera = .region(
+                        MKCoordinateRegion(center: spacex,
+                            latitudinalMeters: 200,
+                            longitudinalMeters: 200))
+                } label: {
+                    Text("SpaceX")
+                }
+                Button {
+                    // Center on ITEC
+                    camera = .region(
+                        MKCoordinateRegion(center: itec,
+                            latitudinalMeters: 200,
+                            longitudinalMeters: 200))
+                } label: {
+                    Text("ITEC")
+                }
+                Button {
+                    // Center on tsc
+                    camera = .region(
+                        MKCoordinateRegion(center: tsc,
+                            latitudinalMeters: 200,
+                            longitudinalMeters: 200))
+                } label: {
+                    Text("TSC")
+                }
+                Button {
+                    // Center on lighthouse
+                    camera = .region(
+                        MKCoordinateRegion(center: lighthouse,
+                            latitudinalMeters: 200,
+                            longitudinalMeters: 200))
+                } label: {
+                    Text("LightHouse")
+                }
+                Button {
+                    // Center on washington memorial
+                    camera = .region(
+                        MKCoordinateRegion(center: washington,
+                            latitudinalMeters: 200,
+                            longitudinalMeters: 200))
+                } label: {
+                    Text("Memorial")
+                }
+            }
+            .background(.thinMaterial)
+        }
+        .mapStyle(.imagery)
     }
 }
-
 #Preview {
     ContentView()
 }
